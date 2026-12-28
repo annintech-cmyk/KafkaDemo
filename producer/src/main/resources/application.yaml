@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+app:
+  kafka:
+    topic: orders
+
+spring:
+  application:
+    name: producer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+        max.block.ms: 5000

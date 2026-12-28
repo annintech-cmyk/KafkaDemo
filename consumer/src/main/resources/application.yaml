@@ -1,0 +1,21 @@
+server:
+  port: 8082
+
+app:
+  kafka:
+    topic: orders
+
+spring:
+  application:
+    name: consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.value.default.type: com.intech.consumer.model.Order
+        spring.json.use.type.headers: false

@@ -1,0 +1,50 @@
+### 1. Send an order. The answer shows the partition and the offset.
+POST http://localhost:8081/kafka/add-order
+Content-Type: application/json
+
+{
+  "orderId": "order-1001",
+  "customerId": "anna",
+  "productName": "Laptop",
+  "quantity": 1,
+  "totalPrice": 1299.00
+}
+
+### 2. Same customer again: same partition, next offset
+POST http://localhost:8081/kafka/add-order
+Content-Type: application/json
+
+{
+  "orderId": "order-1003",
+  "customerId": "anna",
+  "productName": "Mouse",
+  "quantity": 1,
+  "totalPrice": 25.50
+}
+
+### 3. Another customer: often another partition
+POST http://localhost:8081/kafka/add-order
+Content-Type: application/json
+
+{
+  "orderId": "order-1004",
+  "customerId": "sofia",
+  "productName": "Monitor",
+  "quantity": 1,
+  "totalPrice": 249.00
+}
+
+### 4. Bad order: tried 3 times, then moved to orders-dlt
+POST http://localhost:8081/kafka/add-order
+Content-Type: application/json
+
+{
+  "orderId": "order-1012",
+  "customerId": "ravi",
+  "productName": "Cable",
+  "quantity": 0,
+  "totalPrice": 9.90
+}
+
+### 5. Read the orders that the consumer received
+GET http://localhost:8082/kafka/get-orders

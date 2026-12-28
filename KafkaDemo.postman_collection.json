@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "KafkaDemo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Send an order",
+      "request": {
+        "method": "POST",
+        "description": "The answer shows the partition and the offset.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{producer}}/kafka/add-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"order-1001\",\n  \"customerId\": \"anna\",\n  \"productName\": \"Laptop\",\n  \"quantity\": 1,\n  \"totalPrice\": 1299.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Same customer again",
+      "request": {
+        "method": "POST",
+        "description": "Same key, so the same partition and the next offset.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{producer}}/kafka/add-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"order-1003\",\n  \"customerId\": \"anna\",\n  \"productName\": \"Mouse\",\n  \"quantity\": 1,\n  \"totalPrice\": 25.50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. Another customer",
+      "request": {
+        "method": "POST",
+        "description": "A different key, often a different partition.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{producer}}/kafka/add-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"order-1004\",\n  \"customerId\": \"sofia\",\n  \"productName\": \"Monitor\",\n  \"quantity\": 1,\n  \"totalPrice\": 249.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Bad order",
+      "request": {
+        "method": "POST",
+        "description": "Quantity 0: the consumer tries 3 times, then moves it to orders-dlt.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{producer}}/kafka/add-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"order-1012\",\n  \"customerId\": \"ravi\",\n  \"productName\": \"Cable\",\n  \"quantity\": 0,\n  \"totalPrice\": 9.90\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Read the received orders",
+      "request": {
+        "method": "GET",
+        "url": "{{consumer}}/kafka/get-orders"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "producer",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "consumer",
+      "value": "http://localhost:8082"
+    }
+  ]
+}
